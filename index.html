@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>qpwq1的网站</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* 平滑滚动（现代浏览器） */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Quicksand', 'Segoe UI', system-ui, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(145deg, #f8faff 0%, #eef2ff 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1.5rem;
+            position: relative;
+        }
+        .glow {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .glow-1 {
+            width: 400px;
+            height: 400px;
+            background: rgba(165, 180, 252, 0.25);
+            top: -100px;
+            right: -100px;
+        }
+        .glow-2 {
+            width: 350px;
+            height: 350px;
+            background: rgba(196, 181, 253, 0.2);
+            bottom: -80px;
+            left: -80px;
+        }
+        .container {
+            max-width: 880px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+        .nav {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 60px;
+            padding: 0.8rem 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.04);
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+        .nav a {
+            color: #4b5563;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 30px;
+            transition: 0.2s;
+        }
+        .nav a:hover {
+            background: rgba(99, 102, 241, 0.10);
+            color: #4f46e5;
+        }
+        .avatar {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        .avatar img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+            box-shadow: 0 12px 40px rgba(79, 70, 229, 0.15);
+            transition: transform 0.3s ease;
+        }
+        .avatar img:hover {
+            transform: scale(1.03);
+        }
+        .hero {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+        .hero .sub {
+            font-size: 1.2rem;
+            color: #6b7280;
+            margin-top: 0.3rem;
+            font-weight: 400;
+        }
+        .hero .badge {
+            display: inline-block;
+            margin-top: 0.8rem;
+            background: rgba(79, 70, 229, 0.08);
+            padding: 0.3rem 1.4rem;
+            border-radius: 40px;
+            color: #4f46e5;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: 1px solid rgba(79, 70, 229, 0.15);
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 28px;
+            padding: 2rem 2.2rem;
+            margin-bottom: 2.5rem;
+            border: 1px solid rgba(255,255,255,0.7);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.04);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 50px rgba(79, 70, 229, 0.07);
+        }
+        .card-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1e1b4b;
+            margin-bottom: 1rem;
+            letter-spacing: -0.3px;
+        }
+        .card-title i {
+            font-weight: 400;
+            font-size: 1.4rem;
+            color: #8b8fa7;
+        }
+        .text-content {
+            color: #374151;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+        .text-content i {
+            color: #6b7280;
+        }
+        .skill-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.2rem;
+            margin-top: 0.5rem;
+        }
+        .skill-item {
+            background: white;
+            padding: 1.2rem 1rem;
+            border-radius: 18px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+            border: 1px solid rgba(0,0,0,0.02);
+            text-align: center;
+        }
+        .skill-item h4 {
+            font-size: 1.1rem;
+            color: #1e1b4b;
+            margin-bottom: 0.3rem;
+        }
+        .skill-item p {
+            font-size: 0.9rem;
+            color: #6b7280;
+            margin: 0;
+        }
+        .work-item {
+            margin-top: 1.5rem;
+            border-top: 1px solid rgba(0,0,0,0.04);
+            padding-top: 1.5rem;
+        }
+        .work-item:first-of-type {
+            border-top: none;
+            padding-top: 0;
+        }
+        .work-item h5 {
+            font-size: 1.3rem;
+            color: #1e1b4b;
+            margin-bottom: 0.3rem;
+        }
+        .work-item .meta {
+            color: #8b8fa7;
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+        }
+        .work-item img {
+            max-width: 100%;
+            border-radius: 16px;
+            margin: 0.8rem 0;
+            border: 1px solid #e5e7eb;
+        }
+        .btn-bili {
+            display: inline-block;
+            background: rgba(251, 114, 153, 0.10);
+            color: #e11d48;
+            padding: 0.5rem 1.4rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: 1px solid rgba(251, 114, 153, 0.2);
+            transition: 0.2s;
+        }
+        .btn-bili:hover {
+            background: rgba(251, 114, 153, 0.18);
+        }
+        .contact-area {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 0.5rem;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #d1d5db;
+            color: #374151;
+            padding: 0.7rem 1.8rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: white;
+        }
+        .btn-outline:hover {
+            border-color: #4f46e5;
+            color: #4f46e5;
+            background: #f8f7ff;
+        }
+        .btn-copy {
+            background: #4f46e5;
+            color: white;
+            border: none;
+            padding: 0.7rem 1.8rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.25);
+        }
+        .btn-copy:hover {
+            background: #4338ca;
+            transform: scale(1.02);
+        }
+        .footer {
+            text-align: center;
+            color: #9ca3af;
+            font-size: 0.9rem;
+            padding: 1.5rem 0 0.5rem;
+            border-top: 1px solid rgba(0,0,0,0.04);
+            margin-top: 1rem;
+        }
+        /* 好友列表样式（含小头像） */
+        .friend-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 0.5rem;
+        }
+        .friend-list li {
+            display: flex;
+            align-items: center;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid rgba(0,0,0,0.04);
+            color: #374151;
+            gap: 0.8rem;
+        }
+        .friend-list li:last-child {
+            border-bottom: none;
+        }
+        .friend-avatar {
+            flex-shrink: 0;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #4f46e5;
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16px;
+            text-transform: uppercase;
+            box-shadow: 0 2px 8px rgba(79,70,229,0.2);
+        }
+        /* 其他项目卡片内样式 */
+        .other-item {
+            margin-top: 0.5rem;
+        }
+        .other-item h5 {
+            font-size: 1.3rem;
+            color: #1e1b4b;
+            margin-bottom: 0.3rem;
+        }
+        .other-item .meta {
+            color: #8b8fa7;
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+        }
+        @media (max-width: 600px) {
+            .nav { gap: 1rem; padding: 0.6rem 1.2rem; border-radius: 40px; }
+            .hero h1 { font-size: 2.2rem; }
+            .card { padding: 1.5rem; }
+            .contact-area { flex-direction: column; align-items: stretch; }
+            .btn-outline, .btn-copy { justify-content: center; }
+            .friend-avatar { width: 30px; height: 30px; font-size: 13px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+
+    <div class="container">
+        <nav class="nav">
+            <a href="#home">首页</a>
+            <a href="#about">关于</a>
+            <a href="#skills">技能</a>
+            <a href="#works">作品</a>
+            <a href="#other">其他</a>
+            <a href="#friends">好友</a>
+            <a href="#contact">联系</a>
+        </nav>
+
+        <div class="avatar">
+            <img src="Github png.png" alt="qpwq1头像">
+        </div>
+
+        <div class="hero" id="home">
+            <h1>qpwq1</h1>
+            <div class="sub">XaoDingx也是我！</div>
+            <div class="badge">喜欢用编程开发一些脑洞大开的项目</div>
+        </div>
+
+        <!-- 关于我 -->
+        <div class="card" id="about">
+            <div class="card-title">关于我</div>
+            <div class="text-content">
+                <p>
+                    我是一位学生，2026年9月将正式初一<br>
+                    会编程，参与过ScratchOS和OS的开发<br>
+                </p>
+                <br>
+                <i>—— 保持好奇，持续输出 ——</i>
+            </div>
+        </div>
+
+        <!-- 技能 -->
+        <div class="card" id="skills">
+            <div class="card-title">我会的 <i>· 工具箱</i></div>
+            <div class="skill-grid">
+                <div class="skill-item">
+                    <h4>TurboWarp</h4>
+                    <p>主力开发语言</p>
+                </div>
+                <div class="skill-item">
+                    <h4>C++</h4>
+                    <p>会一些，第一次入坑的文本语言（真的很想学C），但已经入坑了啊😅</p>
+                </div>
+                <div class="skill-item">
+                    <h4>HTML</h4>
+                    <p>仅仅只会H1/p标签级别啊！</p>
+                </div>
+                <div class="skill-item">
+                    <h4>C</h4>
+                    <p>其实是C++剥离class来的😅</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 作品展示 -->
+        <div class="card" id="works">
+            <div class="card-title">我的作品</div>
+            
+            <div class="work-item">
+                <h5>TurboBOS</h5>
+                <div class="meta">状态：持续更新 · 开始于 2025年12月</div>
+                <p class="text-content">
+                    运行在TurboWarp中的模拟操作系统，目前已经接近于完工，有着自己设计的用户态虚拟机BVM
+                </p>
+                <br>
+                <a href="https://github.com/BTA-System/TurboBOS-kernel" class="btn-bili">Github</a>
+            </div>
+
+            <div class="work-item">
+                <h5>BedrockOS中的用户态C Library</h5>
+                <div class="meta">状态：开发中</div>
+                <p class="text-content">
+                    BedrockOS是我朋友42826250158_bili的OS，我开发的不是内核，而是移植的C Library。最近没怎么写
+                </p>
+                <br>
+                <p>Github暂时没公开，等几个月就来了</p>
+            </div>
+
+            <div class="work-item">
+                <h5>BAVM</h5>
+                <div class="meta">状态：暂时停更</div>
+                <p class="text-content">
+                    和42826250158_bili协作的另一个项目，用于在TurboWarp中模拟出一个硬件平台
+                </p>
+                <br>
+                <a href="https://github.com/Basic-Assembly-Software/BAVM" class="btn-bili">Github</a>
+            </div>
+        </div>
+
+        <div class="card" id="other">
+            <div class="card-title">其他项目 <i>· 半成品/停更</i></div>
+            <div class="other-item">
+                <h5>FWtion</h5>
+                <div class="meta">状态：已停更 · 开始时间：未知  结束时间：未知</div>
+                <p class="text-content">
+                    FWtion是一个用C++编写的小型解释器，解释.fw文件。Github目前已归档
+                </p>
+                <a href="https://github.com/qpwq1/FWtion" class="btn-bili">Github</a>
+            </div>
+        </div>
+
+        <!-- 项目地址 -->
+        <div class="card" id="url">
+            <div class="card-title">项目地址</div>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+                <a href="https://github.com/BTA-System" target="_blank" class="btn-outline">TurboBOS组织</a>
+                <a href="https://github.com/Basic-Assembly-Software" target="_blank" class="btn-outline">BAVM组织</a>
+                <a href="https://github.com/BedrockOS-Software" target="_blank" class="btn-outline">BedrockOS组织</a>
+            </div>
+            <p>欢迎协作！</p>
+        </div>
+
+        <!-- 我的好友 -->
+        <div class="card" id="friends">
+            <div class="card-title">我的好友</div>
+            <div class="text-content">
+                <p>在开发路上一起前行的伙伴：</p>
+                <ul class="friend-list">
+                    <li>
+                        <span style="position:relative; display:inline-block; flex-shrink:0; width:36px; height:36px;">
+                            <img src="Bilibili TVpng.png" alt="好友头像" style="width:100%; height:100%; border-radius:50%; object-fit:cover;" onerror="this.style.display='none'; this.parentElement.querySelector('.friend-avatar-fallback').style.display='flex';">
+                            <span class="friend-avatar friend-avatar-fallback" style="display:none; width:100%; height:100%; border-radius:50%; background:#4f46e5; color:white; align-items:center; justify-content:center; font-weight:700; font-size:16px;">4</span>
+                        </span>
+                        <a href="https://space.bilibili.com/426811060" target="_blank"><strong>42826250158_bili</strong></a>
+                        – 与我同龄，合作开发BAVM和BedrockOS
+                    </li>
+                
+                    <li>
+                        <span style="position:relative; display:inline-block; flex-shrink:0; width:36px; height:36px;">
+                            <img src="Eason-Chen13.png" alt="好友头像" style="width:100%; height:100%; border-radius:50%; object-fit:cover;" onerror="this.style.display='none'; this.parentElement.querySelector('.friend-avatar-fallback').style.display='flex';">
+                            <span class="friend-avatar friend-avatar-fallback" style="display:none; width:100%; height:100%; border-radius:50%; background:#4f46e5; color:white; align-items:center; justify-content:center; font-weight:700; font-size:16px;">4</span>
+                        </span>
+                        <a href="https://github.com/Eason-Chen13" target="_blank"><strong>42826250158_bili的Github</strong></a>
+                        42826250158_bili的Github
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 联系 -->
+        <div class="card" id="contact">
+            <div class="card-title">联系 <i>· 找到我</i></div>
+            <div class="contact-area">
+                <a href="https://space.bilibili.com/3546625450445115" target="_blank" class="btn-outline">B站</a>
+                <a href="https://github.com/qpwq1" target="_blank" class="btn-outline">Github</a>
+                <button class="btn-copy" id="copyEmailBtn">📧 复制邮箱</button>
+            </div>
+            <p style="margin-top: 1rem; color: #6b7280; font-size: 0.9rem;">
+                邮箱：qpwq1@outlook.com
+            </p>
+        </div>
+
+        <div class="footer">
+            © 2026 qpwq1 (XaoDingx)
+        </div>
+    </div>
+
+    <script>
+        // ========== 平滑滚动兼容性降级 ==========
+        (function() {
+            // 检测浏览器是否原生支持 scroll-behavior: smooth
+            const supportsSmoothScroll = 'scrollBehavior' in document.documentElement.style;
+
+            // 如果不支持，则劫持所有锚点点击，使用 JS 缓动动画
+            if (!supportsSmoothScroll) {
+                const links = document.querySelectorAll('a[href^="#"]');
+                links.forEach(link => {
+                    link.addEventListener('click', function(e) {
+                        const targetId = this.getAttribute('href');
+                        if (targetId === '#') return;
+                        const targetElement = document.querySelector(targetId);
+                        if (!targetElement) return;
+
+                        e.preventDefault(); // 阻止默认跳转
+
+                        const targetY = targetElement.getBoundingClientRect().top + window.pageYOffset;
+                        const startY = window.pageYOffset;
+                        const distance = targetY - startY;
+                        const duration = 600; // 毫秒
+                        let startTime = null;
+
+                        function step(currentTime) {
+                            if (startTime === null) startTime = currentTime;
+                            const progress = Math.min((currentTime - startTime) / duration, 1);
+                            // easeInOutCubic 缓动函数
+                            const ease = progress < 0.5 ? 4 * progress * progress * progress : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+                            window.scrollTo(0, startY + distance * ease);
+                            if (progress < 1) {
+                                window.requestAnimationFrame(step);
+                            }
+                        }
+                        window.requestAnimationFrame(step);
+                    });
+                });
+            }
+        })();
+
+        // ========== 复制邮箱（保持不变） ==========
+        document.getElementById('copyEmailBtn').addEventListener('click', async function() {
+            const email = 'qpwq1@outlook.com';
+            try {
+                await navigator.clipboard.writeText(email);
+                this.innerText = '✅ 已复制！';
+                setTimeout(() => this.innerText = '📧 复制邮箱', 2000);
+            } catch {
+                this.innerText = '❌ 复制失败，请手动复制';
+                setTimeout(() => this.innerText = '📧 复制邮箱', 2000);
+            }
+        });
+    </script>
+</body>
+</html>
